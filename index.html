@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한국형 정치 성향 테스트 | 나는 좌파? 우파?</title>
+  <meta name="description" content="과학적 방법론으로 설계된 정치 성향 테스트. 24개 질문으로 당신의 정치 성향을 경제, 사회, 안보, 민주주의 4개 차원에서 분석합니다.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 시작 화면 -->
+    <div id="start-screen">
+      <div class="logo">🗳️</div>
+      <h1>한국형 정치 성향 테스트</h1>
+      <p class="subtitle">
+        나는 좌파일까, 우파일까?<br>
+        24개 질문으로 알아보는 나의 정치적 성향
+      </p>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">💰</div>
+          <div class="feature-title">경제 정책</div>
+          <div class="feature-desc">복지, 세금, 규제 정책에 대한 입장</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🌈</div>
+          <div class="feature-title">사회·문화</div>
+          <div class="feature-desc">가치관, 환경, 다양성에 대한 입장</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🛡️</div>
+          <div class="feature-title">안보·외교</div>
+          <div class="feature-desc">대북정책, 동맹, 국방에 대한 입장</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚖️</div>
+          <div class="feature-title">권력·민주주의</div>
+          <div class="feature-desc">권위, 자유, 민주주의에 대한 입장</div>
+        </div>
+      </div>
+      
+      <button id="start-btn">테스트 시작하기</button>
+      
+      <div style="margin-top: 40px; font-size: 14px; color: #95a5a6;">
+        <p>✅ 익명 테스트 (개인정보 수집 없음)</p>
+        <p>✅ 과학적 방법론 기반</p>
+        <p>✅ 소요 시간: 약 5분</p>
+      </div>
+    </div>
+
+    <!-- 테스트 화면 -->
+    <div id="test-screen">
+      <div class="progress-container">
+        <div class="progress-bar-container">
+          <div id="progress-bar"></div>
+        </div>
+        <div id="progress-text">1 / 24</div>
+      </div>
+      
+      <div class="question-container">
+        <div id="question-category">💰 경제</div>
+        <div id="question-text">질문이 여기에 표시됩니다</div>
+        <div id="answers-container">
+          <!-- 답변 버튼들이 동적으로 생성됩니다 -->
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button id="prev-btn" class="nav-btn">← 이전</button>
+        <div></div>
+      </div>
+    </div>
+
+    <!-- 결과 화면 -->
+    <div id="result-screen">
+      <div class="result-header">
+        <div class="result-icon">🎯</div>
+        <h2 id="result-type">진보 좌파</h2>
+        <div class="score-display">
+          총점: <span id="total-score">0</span>점
+        </div>
+        <p id="result-description">당신의 정치 성향에 대한 설명입니다.</p>
+      </div>
+
+      <!-- 차트 -->
+      <div class="charts-container">
+        <div class="chart-box">
+          <h3>📊 Political Compass</h3>
+          <canvas id="compass-chart" width="400" height="400"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>🕸️ 4차원 분석</h3>
+          <canvas id="radar-chart" width="400" height="400"></canvas>
+        </div>
+      </div>
+
+      <!-- 막대 차트 -->
+      <div class="chart-box" style="margin: 30px 0;">
+        <h3>📈 차원별 세부 점수</h3>
+        <canvas id="bar-chart" width="700" height="300"></canvas>
+      </div>
+
+      <!-- 차원별 점수 -->
+      <div id="dimension-scores">
+        <!-- 동적으로 생성됩니다 -->
+      </div>
+
+      <!-- 답변 내역 -->
+      <div id="answer-review">
+        <!-- 동적으로 생성됩니다 -->
+      </div>
+
+      <!-- 액션 버튼 -->
+      <div class="result-actions">
+        <button id="restart-btn" class="action-btn">🔄 다시 하기</button>
+        <button id="share-btn" class="action-btn">📤 결과 공유</button>
+      </div>
+
+      <!-- 추가 정보 -->
+      <div style="margin-top: 60px; padding: 30px; background: #f8f9fa; border-radius: 15px; text-align: center;">
+        <h3 style="margin-bottom: 20px; color: #2c3e50;">📚 이 테스트에 대하여</h3>
+        <p style="color: #7f8c8d; line-height: 1.8; margin-bottom: 15px;">
+          이 정치 성향 테스트는 Pew Research Center의 Political Typology, 
+          Political Compass의 2차원 모델, Nolan Chart 등 
+          국제적으로 검증된 연구 방법론을 기반으로 설계되었습니다.
+        </p>
+        <p style="color: #7f8c8d; line-height: 1.8;">
+          한국의 정치 현안(대북정책, 역사인식, 계엄·탄핵 등)을 반영하여
+          한국 정치 지형을 정확하게 측정할 수 있도록 설계했습니다.
+        </p>
+        <div style="margin-top: 20px; font-size: 14px; color: #95a5a6;">
+          <p>⚠️ 이 테스트는 참고용이며, 개인의 정치 성향을 완벽히 대변하지 않을 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
